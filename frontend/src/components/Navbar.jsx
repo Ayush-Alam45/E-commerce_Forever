@@ -1,8 +1,11 @@
-import React from 'react'
+import React, { useContext } from 'react'
 import{assets} from '../assets/assets'
-import { Link, NavLink } from 'react-router-dom'
+import { Link, NavLink, useNavigate } from 'react-router-dom'
+import { ShopContext } from '../context/ShopContext'
 const Navbar = () => {
-    const [visible, setVisible] = React.useState(false) 
+    const [visible, setVisible] = React.useState(false) ;
+    const {setShowSearch}=useContext(ShopContext);
+    const navigate = useNavigate();
   return (
     <div className='flex items-center justify-between py-5 font-medium'>
        <Link to='/'> <img src={assets.logo} alt=" " className='w-36'/> </Link>
@@ -30,8 +33,8 @@ const Navbar = () => {
 
         </ul>
 
-        <div className='flex items-center gap-3'>
-            <img src={assets.search_icon}  className='w-5 cursor-pointer' alt=" "/>
+        <div className='flex items-center gap-6'>
+            <img onClick={()=>{setShowSearch(true); navigate('/collection')}} src={assets.search_icon}  className='w-5 cursor-pointer' alt=" "/>
             <div className='group relative'>
                 <img className='w-5 cursor-pointer'src={assets.profile_icon} alt=" " />
                 <div className='group-hover:block hidden absolute dropdown-menu right-0 pt-4'>
