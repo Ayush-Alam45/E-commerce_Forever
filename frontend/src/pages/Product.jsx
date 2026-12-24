@@ -2,12 +2,14 @@ import React, { useEffect, useState , useContext } from 'react'
 import { useParams } from 'react-router-dom'
 import { ShopContext } from '../context/ShopContext';
 import { assets } from '../assets/assets';
+import RelatedProducts from '../components/RelatedProducts';
 
 const Product = () => {
   const {productId} = useParams();
  const {products ,currency }=useContext(ShopContext);
  const [productData , setProductData] = useState(false);
  const [image, setImage] = useState('')
+ const [size,setSize] = useState('')
  
 
  const fetchProductData= async()=>{
@@ -63,15 +65,40 @@ const Product = () => {
             <p>Select Size</p>
             <div className='flex gap-2'>
               {productData.sizes.map((item,index)=>(
-                <button className={`border py-2 px-4 bg-gray-100`} key={index}>{item}</button>
+                <button onClick={()=>setSize(item)} className={`border py-2 px-4 bg-gray-100 ${item==size? 'border-orange-500':''}`} key={index}>{item}</button>
               ))}
 
             </div>
+          </div>
+          <button className='bg-black text-white px-8 py-3 text-sm active:bg-gray-700'>ADD TO CART</button>
+          <hr className='mt-8 sm:w -4/5'/>
+          <div className='text-sm text-gray-500 mt-5 flex flex-col gap-1'>
+                 <p>100% Original product.</p>
+                 <p>Cash on delivery is available on this product.</p>
+                 <p>Easy return and exchange policy within 7 days.</p>
+
           </div>
 
         </div>
 
       </div>
+      {/*------- description and review section */}
+      <div className='mt-20'>
+      <div className='flex'>
+        <b className='border px-5 py-3 text-sm'>Description</b>
+        <p className='border px-5 py-3 text-sm'> Reviews (122)</p>
+
+      </div>
+      <div className='flex flex-col gap-4 border px-6 py-6 text-sm text-gray-500'>
+        <p> An e-commerce website is an online platform that facilitates the buying and selling Lorem ipsum dolor sit amet consectetur adipisicing elit. Alias repellendus pariatur, cumque eveniet sapiente laudantium. Quod dolorum deserunt earum. Voluptas! Lorem, ipsum dolor sit amet consectetur adipisicing elit. Dolorum porro beatae explicabo voluptas. Obcaecati, enim ducimus inventore maxime consequuntur esse?</p>
+        <p>E-commerce websites typically display product or servics along with details Lorem ipsum dolor sit amet consectetur adipisicing elit. Natus dignissimos perspiciatis repudiandae, harum dicta esse! Lorem ipsum dolor sit, amet consectetur adipisicing elit. Corrupti voluptatem, nobis aut quibusdam quos suscipit!</p>
+      </div>
+
+      </div>
+      {/*-------display related products------- */}
+      <RelatedProducts category={productData.category} subCategory={productData.subCategory}/>
+
+
        
     </div>
   ) : <div className='opacity-0'></div>
